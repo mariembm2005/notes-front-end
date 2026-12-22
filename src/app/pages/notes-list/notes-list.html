@@ -1,0 +1,18 @@
+<div class="main-container">
+    <div class="search-bar-container">
+        <div class="field">
+  <p class="control has-icons-left">
+    <input class="input" type="text" placeholder="search" [(ngModel)]="srch" (keyup.enter)="onSearch()" />
+    <span class="icon is-small is-left">
+     <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+  </p>
+</div>
+    </div>
+    <div class="notes-list">
+      @for (l of lis;track l.id){
+        <app-note-card  [title]="l.t"  [body]="l.b" (ok1)="ondel($event)" [id]="l.id"  ></app-note-card>
+      }
+    </div>
+     <button class="button floating-add-button is-primary" (click)="add()">+ Add</button>
+</div>
